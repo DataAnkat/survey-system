@@ -1,17 +1,12 @@
 package fi.haagahelia.surveysystem.domain;
 
+import org.hibernate.boot.internal.Extends;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-
-enum Type {
-    TEXT,
-    CHECKBOX_MULTIPLE_CHOICE,
-    RADIOHEAD_MULTIPLE_CHOICE,
-    SCALE
-}
 
 @Entity
 public class Question {
@@ -24,13 +19,14 @@ public class Question {
     @ManyToOne
     @JoinColumn(name = "survey_id")
     private Survey survey;
-    private Type type;
+
+    QuestionType type;
 
     public Question() {
 
     }
 
-    public Question(String question, Survey survey, Type type) {
+    public Question(String question, Survey survey, QuestionType type) {
         this.question = question;
         this.survey = survey;
         this.type = type;
@@ -60,11 +56,11 @@ public class Question {
         this.survey = survey;
     }
 
-    public Type getType() {
+    public QuestionType getType() {
         return type;
     }
 
-    public void setType(Type type) {
+    public void setType(QuestionType type) {
         this.type = type;
     }
 }

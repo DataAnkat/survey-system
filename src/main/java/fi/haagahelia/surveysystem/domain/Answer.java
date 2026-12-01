@@ -6,13 +6,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
-// enum type {
-//     TEXT,
-//     CHECKBOX_MULTIPLE_CHOICE,
-//     RADIOHEAD_MULTIPLE_CHOICE,
-//     SCALE
-// }
-
 @Entity
 public class Answer {
     @Id
@@ -23,7 +16,7 @@ public class Answer {
     @JoinColumn(name = "question_id")
     private Question question; 
 
-    private Type type;
+    private QuestionType type;
     private String answer;
 
     public Answer(){
@@ -51,10 +44,10 @@ public class Answer {
     public void setQuestion(Question question) {
         this.question = question;
     }
-    public Type getType() {
+    public QuestionType getType() {
         return type;
     }
-    public void setType(Type type) {
+    public void setType(QuestionType type) {
         this.type = type;
     }
     public String getAnswer() {

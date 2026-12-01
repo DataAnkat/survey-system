@@ -2,6 +2,7 @@ package fi.haagahelia.surveysystem.web;
 
 import org.springframework.ui.Model;
 
+import java.lang.ProcessBuilder.Redirect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +16,7 @@ import fi.haagahelia.surveysystem.domain.Answer;
 import fi.haagahelia.surveysystem.domain.AnswerRepository;
 import fi.haagahelia.surveysystem.domain.Question;
 import fi.haagahelia.surveysystem.domain.QuestionRepository;
+import fi.haagahelia.surveysystem.domain.QuestionType;
 import fi.haagahelia.surveysystem.domain.Survey;
 import fi.haagahelia.surveysystem.domain.SurveyRepository;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -61,7 +63,7 @@ public class SurveyController {
 
         if (questionTexts != null) {
             for (String text : questionTexts) {
-                Question question = new Question(text, survey, null);
+                Question question = new Question(text, survey, QuestionType.TEXT);
 
                 questions.add(question);
             }
