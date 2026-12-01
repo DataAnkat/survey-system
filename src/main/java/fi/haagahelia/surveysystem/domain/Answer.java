@@ -23,9 +23,10 @@ public class Answer {
 
     }
 
-    public Answer(Question question, String answer){
+    public Answer(Question question, String answer, QuestionType type){
         this.question = question;
         this.answer = answer;
+        this.type = type;
     }
 
     public Answer(String answer){
