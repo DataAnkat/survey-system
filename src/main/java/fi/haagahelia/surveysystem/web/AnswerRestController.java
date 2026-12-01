@@ -43,17 +43,26 @@ public class AnswerRestController {
         return answerRepository.saveAll(answers);
     }
 
-    @GetMapping("/api/answers")
-    public List<Answer> getAnswersBySurvey() {
-        return answerRepository.findAll();
+    @GetMapping("/api/answers/{id}")
+    public List<Answer> getAnswersBySurvey(@PathVariable("id") Long id) {
+
+        List<Question> questions = questionRepository.findBySurveyId(id);
+
+        List<Answer> answers = new ArrayList<Answer>();
+
+        for (Question question : questions) {
+            answers.addAll(answerRepository.findByQuestionId(question.getId()));
+        }
+
+        return answers;
     }
     
     // löydä kaikki vastaukset tällä tietyllä kysymys id:llä
     // useampi vastaus yhteen kysymykseen
-    @RequestMapping("/api/answer/{id}")
-    public List<Answer> getAnswerById(@PathVariable("id") Long id) {
-        return answerRepository.findByQuestionId(id);
-    }
+    // @GetMapping("/api/answer/{id}")
+    // public List<Answer> getAnswerById(@PathVariable("id") Long id) {
+    //     return answerRepository.findByQuestionId(id);
+    // }
 
 
     

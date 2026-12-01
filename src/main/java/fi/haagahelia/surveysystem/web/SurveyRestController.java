@@ -32,18 +32,18 @@ public class SurveyRestController {
         this.questionRepository = questionRepository;
     }
 
-    @RequestMapping("/api/surveys")
+    @GetMapping("/api/surveys")
     public List<Survey> findSurveys(){
         return surveyRepository.findAll();
     }
 
-    @RequestMapping("/api/survey/{id}")
+    @GetMapping("/api/survey/{id}")
     public Optional<Survey> findSurvey(@PathVariable("id") Long surveyId) {
         return surveyRepository.findById(surveyId);
     }
 
-    @RequestMapping("/api/questions/{id}")
-    public List<Question> requestMethodName(@PathVariable("id") Long questionId) {
+    @GetMapping("/api/questions/{id}")
+    public List<Question> findQuestionsById(@PathVariable("id") Long questionId) {
         return questionRepository.findBySurveyId(questionId);
     }
 
