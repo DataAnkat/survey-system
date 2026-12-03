@@ -1,8 +1,10 @@
 package fi.haagahelia.surveysystem.domain;
 
-import org.hibernate.boot.internal.Extends;
+import java.util.List;
 
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -16,6 +18,9 @@ public class Question {
 
     private String question;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<String> possibleAns;
+
     @ManyToOne
     @JoinColumn(name = "survey_id")
     private Survey survey;
@@ -26,11 +31,14 @@ public class Question {
 
     }
 
-    public Question(String question, Survey survey, QuestionType type) {
+    public Question(String question, Survey survey, QuestionType type, List<String> ans) {
         this.question = question;
         this.survey = survey;
         this.type = type;
+        this.possibleAns = ans;
     }
+
+    
 
     public String getQuestion() {
         return question;
@@ -62,6 +70,14 @@ public class Question {
 
     public void setType(QuestionType type) {
         this.type = type;
+    }
+
+    public List<String> getPossibleAns() {
+        return possibleAns;
+    }
+
+    public void setPossibleAns(List<String> possibleAns) {
+        this.possibleAns = possibleAns;
     }
 }
 

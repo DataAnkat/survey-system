@@ -56,16 +56,36 @@ public class SurveyController {
 
     //Tallennetaan survey
     @PostMapping("/saveSurvey")
-    public String saveSurvey(Survey survey, @RequestParam(name =  "questionTexts", required = false) List<String> questionTexts) {
+    public String saveSurvey(Survey survey,
+            @RequestParam(name = "questionTexts", required = false) List<String> questionTexts,
+            @RequestParam(name = "questionTypes", required = false) List<QuestionType> questionTypes,
+            @RequestParam(name = "options", required = false) List<String> options) {
         Survey savedSurvey = surveyRepository.save(survey);
 
         List<Question> questions = new ArrayList<Question>();
 
-        if (questionTexts != null) {
-            for (String text : questionTexts) {
-                Question question = new Question(text, survey, QuestionType.TEXT);
+        // Jokaisella kysymysrivillä on lomakkeessa tasan 3 vaihtoehtokenttää,
+        // joten kysymyksen i vaihtoehdot ovat options-listan kohdissa i*3 ... i*3+2
+        final int OPTIONS_PER_QUESTION = 3;
 
-                questions.add(question);
+        if (questionTexts != null) {
+            for (int i = 0; i < questionTexts.size(); i++) {
+                QuestionType type = (questionTypes != null && i < questionTypes.size())
+                        ? questionTypes.get(i)
+                        : QuestionType.TEXT;
+
+                List<String> possibleAns = null;
+                if (type == QuestionType.RADIOHEAD && options != null) {
+                    possibleAns = new ArrayList<>();
+                    for (int j = i * OPTIONS_PER_QUESTION; j < (i + 1) * OPTIONS_PER_QUESTION && j < options.size(); j++) {
+                        String option = options.get(j).trim();
+                        if (!option.isEmpty()) {
+                            possibleAns.add(option);
+                        }
+                    }
+                }
+
+                questions.add(new Question(questionTexts.get(i), savedSurvey, type, possibleAns));
             }
         }
 

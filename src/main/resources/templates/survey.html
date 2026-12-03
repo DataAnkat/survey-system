@@ -18,6 +18,12 @@
     <ol>
         <li th:each="question : ${questions}">
             <td th:text="${question.question}"></td>
+            <div th:if="${question.type.name() == 'RADIOHEAD' and question.possibleAns != null}">
+                <label th:each="option : ${question.possibleAns}">
+                    <input type="radio" th:name="${'question_' + question.id}" th:value="${option}"/>
+                    <span th:text="${option}"></span>
+                </label>
+            </div>
         </li>
     </ol>
     <!-- New Edit Button-->

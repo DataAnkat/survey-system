@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uusi Kysely</title>
-    
+
     <style>
         textarea {
             width: 100%;
@@ -25,7 +25,7 @@
     <h1>Uusi Kysely</h1>
 
     <form th:action="@{/saveSurvey}" method="post">
-        
+
         <table>
             <tr>
                 <td><label for="name">Kyselyn nimi: </label></td>
@@ -37,11 +37,26 @@
                 <td><textarea id="description" name="description" oninput="autoResize(this)" required></textarea></td>
             </tr>
         </table>
-        
+
         <table id="questions">
-            <tr>
+            <!-- Every question row has the same structure: text, type and exactly 3 option inputs.
+                 The controller relies on the options arriving in groups of 3, one group per question. -->
+            <tr class="question-row">
                 <td><label>Kysymys: </label></td>
-                <td><textarea name="questionsTexts" oninput="autoResize(this)" required></textarea></td>
+                <td><textarea name="questionTexts" oninput="autoResize(this)" maxlength="200" required></textarea></td>
+                <td align="center">
+                    <select name="questionTypes" onchange="toggleOptions(this)">
+                        <option value="TEXT">TEXT</option>
+                        <option value="RADIOHEAD">RADIOHEAD</option>
+                    </select>
+                </td>
+                <td>
+                    <div class="radio-options" style="display: none;">
+                        <label>Radio Options:</label>
+                        <input type="text" name="options" placeholder="Option 1"/>
+                        <input type="text" name="options" placeholder="Option 2"/>
+                    </div>
+                </td>
             </tr>
         </table>
 
@@ -59,12 +74,24 @@
             element.style.height = element.scrollHeight + 'px';
         }
 
+        // Show/hide the option inputs of the row whose dropdown changed
+        function toggleOptions(select) {
+            const container = select.closest("tr").querySelector(".radio-options");
+            container.style.display = (select.value === "RADIOHEAD") ? "block" : "none";
+        }
+
+        // Copy the first question row and clear its values
         function addQuestion() {
             const table = document.getElementById("questions");
-            const row = table.insertRow();
-            row.innerHTML = '<td><label>Kysymys: </label></td>'
-        + '<td><input type="hidden" name="questionIds" value="" />'
-        + '<textarea name="questionTexts" oninput="autoResize(this)" maxlength="200" required></textarea></td>';
+            const newRow = table.querySelector(".question-row").cloneNode(true);
+
+            newRow.querySelector("textarea").value = "";
+            newRow.querySelector("textarea").style.height = "";
+            newRow.querySelector("select").value = "TEXT";
+            newRow.querySelectorAll("input[name='options']").forEach(input => input.value = "");
+            newRow.querySelector(".radio-options").style.display = "none";
+
+            table.querySelector("tbody").appendChild(newRow);
         }
     </script>
 
