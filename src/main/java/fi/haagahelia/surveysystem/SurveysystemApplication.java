@@ -32,9 +32,8 @@ public class SurveysystemApplication {
 
 			List<String> possibleAns = new ArrayList<String>();
 
-			possibleAns.add("Jotain 1");
-			possibleAns.add("jotain 2");
-			possibleAns.add("JOtain3");
+			possibleAns.add("Kyllä");
+			possibleAns.add("Ei");
 
 			Question question1 = new Question("Mikä nimesi on?", survey1, QuestionType.TEXT, null);
 			Question question1_2 = new Question("Mikä?", survey1, QuestionType.RADIOHEAD, possibleAns);
@@ -50,6 +49,12 @@ public class SurveysystemApplication {
 			
 			answerRepository.save(answer1);
 			//answerRepository.save(answer1_2);
+
+			List<String> possibleAns2 = new ArrayList<String>();
+
+			possibleAns2.add("Kyllä");
+			possibleAns2.add("En");
+			possibleAns2.add("Ehkä");
 		
 
 			// kys 2
@@ -58,7 +63,7 @@ public class SurveysystemApplication {
 			Question question2_2 = new Question("Mitä söit tänään?", survey2, QuestionType.TEXT, null);
 			Question question2_3 = new Question("Mitä pidit tämän päivän annoksestasi?", survey2, QuestionType.TEXT, null);
 			Question question2_4 = new Question("Millaista tai mitä ruokaa toivoisit meidän tarjoavan?", survey2, QuestionType.TEXT,null);
-			Question question2_5 = new Question("Söisitko ruokaa uudestaan?", survey2, QuestionType.RADIOHEAD, null);
+			Question question2_5 = new Question("Söisitko ruokaa uudestaan?", survey2, QuestionType.RADIOHEAD, possibleAns2);
  
 			surveyRepository.save(survey2);
 			questionRepository.save(question2_1);
