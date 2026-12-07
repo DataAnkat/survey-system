@@ -55,6 +55,7 @@
                         <label>Radio Options:</label>
                         <input type="text" name="options" placeholder="Option 1"/>
                         <input type="text" name="options" placeholder="Option 2"/>
+                        <button type="button" onclick="addOption(this)">Lisää vaihtoehto</button>
                     </div>
                 </td>
             </tr>
@@ -81,6 +82,19 @@
         }
 
         // Copy the first question row and clear its values
+        function addOption(button) {
+            const container = button.closest(".radio-options");
+            const currentCount = container.querySelectorAll("input[name='options']").length;
+
+            const newInput = document.createElement("input");
+            newInput.type = "text";
+            newInput.name = "options";
+            newInput.placeholder = "Option " + (currentCount + 1);
+
+            container.insertBefore(newInput, button);
+        }
+
+        // Copy the first question row and reset its values and options
         function addQuestion() {
             const table = document.getElementById("questions");
             const newRow = table.querySelector(".question-row").cloneNode(true);
@@ -88,8 +102,18 @@
             newRow.querySelector("textarea").value = "";
             newRow.querySelector("textarea").style.height = "";
             newRow.querySelector("select").value = "TEXT";
-            newRow.querySelectorAll("input[name='options']").forEach(input => input.value = "");
-            newRow.querySelector(".radio-options").style.display = "none";
+
+            const radioContainer = newRow.querySelector(".radio-options");
+            radioContainer.style.display = "none";
+
+            const optionInputs = radioContainer.querySelectorAll("input[name='options']");
+            optionInputs.forEach((input, index) => {
+                if (index > 1) {
+                    input.remove();
+                } else {
+                    input.value = "";
+                }
+            });
 
             table.querySelector("tbody").appendChild(newRow);
         }
