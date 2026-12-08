@@ -43,9 +43,17 @@
         </table>
         
         <table id="questions">
-            <tr th:each="question : ${questions}">
-                <td><label>Kysymys: </label></td>
-                <td><textarea th:text="${question.question}" oninput="autoResize(this)" maxlength="200" required></textarea></td>
+             <tr th:each="question : ${questions}">
+                <td>
+                    <label>Kysymys: </label>
+                    <textarea th:text="${question.question}"oninput="autoResize(this)" maxlength="200" required></textarea>
+                    <div th:if="${question.type.name() == 'RADIOHEAD'}">
+                        <ul>
+                            <li th:each="option : ${question.possibleAns}" th:text="${option}"></li>
+                        </ul>
+
+                    </div>
+                </td>
 
                 <td>
                     <button type="submit"
