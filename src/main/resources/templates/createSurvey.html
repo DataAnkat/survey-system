@@ -75,13 +75,13 @@
             element.style.height = element.scrollHeight + 'px';
         }
 
-        // Show/hide the option inputs of the row whose dropdown changed
+        // Jos valitaan radiohead kyselyn muoto, annetaan mahdollisuus lisätä vastauksia
         function toggleOptions(select) {
             const container = select.closest("tr").querySelector(".radio-options");
             container.style.display = (select.value === "RADIOHEAD") ? "block" : "none";
         }
 
-        // Copy the first question row and clear its values
+        // Lisätään radiohead vastausvaihtoehto
         function addOption(button) {
             const container = button.closest(".radio-options");
             const currentCount = container.querySelectorAll("input[name='options']").length;
@@ -94,7 +94,7 @@
             container.insertBefore(newInput, button);
         }
 
-        // Copy the first question row and reset its values and options
+        // Lisätään uusi kysymys
         function addQuestion() {
             const table = document.getElementById("questions");
             const newRow = table.querySelector(".question-row").cloneNode(true);

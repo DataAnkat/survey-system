@@ -17,15 +17,14 @@
     <table>
         <tr th:each="survey : ${Surveys}">
             <td><a th:text="${survey.name}" th:href="@{/survey/{id}(id=${survey.id})}"></a></td>
-            <!-- New Edit Button-->
+            <!-- Kyselyn muokkaaminen-->
             <td><a th:href="@{/editSurvey/{id}(id=${survey.id})}">Muokkaa</a></td>
-            <!-- New Delete Button-->
+            <!-- Kyselyn poistaminen-->
             <td><a th:href="@{/deleteSurvey/{id}(id=${survey.id})}">Poista</a></td>
         </tr>
     </table>
      
 
-    <!-- <button>Luo kysely nappi</button> -->
     <a class="btn btn-success" href="/createSurvey">Add</a>
 
 </body>
