@@ -59,13 +59,15 @@ public class SurveyController {
     public String saveSurvey(Survey survey,
             @RequestParam(name = "questionTexts", required = false) List<String> questionTexts,
             @RequestParam(name = "questionTypes", required = false) List<QuestionType> questionTypes,
-            @RequestParam(name = "options", required = false) List<String> options) {
+            @RequestParam(name = "options", required = false) List<String> options,
+            @RequestParam(name = "optionCounts", required = false) List<Integer> optionCounts) {
         Survey savedSurvey = surveyRepository.save(survey);
 
         List<Question> questions = new ArrayList<Question>();
 
-        // Radiohead vastausten max määrä
-        final int OPTIONS_PER_QUESTION = 30;
+        // Kaikkien kysymysten vaihtoehdot tulevat peräkkäin samassa options-listassa.
+        // optionCounts kertoo, montako vaihtoehtokenttää kullakin kysymyksellä on.
+        int optionIndex = 0;
 
         if (questionTexts != null) {
             for (int i = 0; i < questionTexts.size(); i++) {
@@ -73,10 +75,14 @@ public class SurveyController {
                         ? questionTypes.get(i)
                         : QuestionType.TEXT;
 
+                int count = (optionCounts != null && i < optionCounts.size()) ? optionCounts.get(i) : 0;
+                int start = optionIndex;
+                optionIndex += count;
+
                 List<String> possibleAns = null;
                 if (type == QuestionType.RADIOHEAD && options != null) {
                     possibleAns = new ArrayList<>();
-                    for (int j = i * OPTIONS_PER_QUESTION; j < (i + 1) * OPTIONS_PER_QUESTION && j < options.size(); j++) {
+                    for (int j = start; j < start + count && j < options.size(); j++) {
                         String option = options.get(j).trim();
                         if (!option.isEmpty()) {
                             possibleAns.add(option);
