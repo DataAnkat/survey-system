@@ -64,9 +64,8 @@ public class SurveyController {
 
         List<Question> questions = new ArrayList<Question>();
 
-        // Jokaisella kysymysrivillä on lomakkeessa tasan 3 vaihtoehtokenttää,
-        // joten kysymyksen i vaihtoehdot ovat options-listan kohdissa i*3 ... i*3+2
-        final int OPTIONS_PER_QUESTION = 3;
+        // Radiohead vastausten max määrä
+        final int OPTIONS_PER_QUESTION = 30;
 
         if (questionTexts != null) {
             for (int i = 0; i < questionTexts.size(); i++) {
