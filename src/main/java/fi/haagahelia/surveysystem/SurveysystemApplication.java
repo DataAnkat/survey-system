@@ -76,11 +76,13 @@ public class SurveysystemApplication {
 			Answer answer2_2 = new Answer(question2_2, "Makaronilaatikko", question2_2.getType());
 			Answer answer2_3 = new Answer(question2_3, "Oli hyvää, mutta hieman mauton. Ketsupin kanssa oli oikein maistuvaa silti.", question2_3.getType());
 			Answer answer2_4 = new Answer(question2_4, "Jonain erikoispäivänä toivoisin pizzaa", question2_4.getType());
+			Answer answer2_5 = new Answer(question2_5, possibleAns2.get(2), question2_5.getType());
 
 			answerRepository.save(answer2_1);
 			answerRepository.save(answer2_2);
 			answerRepository.save(answer2_3);
 			answerRepository.save(answer2_4);
+			answerRepository.save(answer2_5);
 
 			// kys 3
 			Survey survey3 = new Survey("Palautekysely", "Tämä kysely on kohdistettu Haaga-Helian opisikelijoille. Palautetta pyydetään opettajien toimintavoista kurssien aikana ja toivotaan, että opiskelijat ilmiantavat epäoikeudenmukaisen käytöksen, mikäli sellaista havaitaan. Palautteet kerätään, jotta voidaan ottaa tarpeenmukaiset toimenpiteet käyttöön opettajan toimintatapojen parantamiseksi.");
