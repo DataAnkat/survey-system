@@ -39,8 +39,6 @@
         </table>
 
         <table id="questions">
-            <!-- Every question row has the same structure: text, type and exactly 3 option inputs.
-                 The controller relies on the options arriving in groups of 3, one group per question. -->
             <tr class="question-row">
                 <td><label>Kysymys: </label></td>
                 <td><textarea name="questionTexts" oninput="autoResize(this)" maxlength="200" required></textarea></td>
@@ -48,6 +46,7 @@
                     <select name="questionTypes" onchange="toggleOptions(this)">
                         <option value="TEXT">TEXT</option>
                         <option value="RADIOHEAD">RADIOHEAD</option>
+                        <option value="SLIDER">SLIDER</option>
                     </select>
                 </td>
                 <td>

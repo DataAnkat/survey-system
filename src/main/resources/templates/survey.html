@@ -13,7 +13,7 @@
     <h1 th:text="${survey.name}">Kysely</h1>
     <td th:text="${survey.description}" style="font-size: 20px;">testaus</td>
 
-    <!-- foreach kysymys  -->
+    <!-- foreach hakee oikeat kysymykset  -->
 
     <ol>
         <li th:each="question : ${questions}">
