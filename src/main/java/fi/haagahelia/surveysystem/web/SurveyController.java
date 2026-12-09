@@ -57,6 +57,7 @@ public class SurveyController {
     //Tallennetaan survey
     @PostMapping("/saveSurvey")
     public String saveSurvey(Survey survey,
+            @RequestParam(name = "questionIds", required = false) List<Long> questionIds,
             @RequestParam(name = "questionTexts", required = false) List<String> questionTexts,
             @RequestParam(name = "questionTypes", required = false) List<QuestionType> questionTypes,
             @RequestParam(name = "options", required = false) List<String> options,
@@ -90,7 +91,17 @@ public class SurveyController {
                     }
                 }
 
-                questions.add(new Question(questionTexts.get(i), savedSurvey, type, possibleAns));
+                Long qId = (questionIds != null && i < questionIds.size()) ? questionIds.get(i) : null;
+            Question question = (qId != null)
+                    ? questionRepository.findById(qId).orElse(new Question())
+                    : new Question();
+
+            question.setQuestion(questionTexts.get(i));
+            question.setSurvey(savedSurvey);
+            question.setType(type);
+            question.setPossibleAns(possibleAns);
+
+            questions.add(question);
             }
         }
 

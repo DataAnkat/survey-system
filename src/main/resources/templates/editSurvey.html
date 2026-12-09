@@ -44,19 +44,34 @@
         
         <table id="questions">
             <tr th:each="question : ${questions}">
-                <td><label>Kysymys: </label></td>
-                <td><textarea th:text="${question.question}" oninput="autoResize(this)" maxlength="200" required></textarea></td>
+                <td>
+                    <label>Kysymys: </label>
+                    <input type="hidden" name="questionIds" th:value="${question.id}"/>
+                </td>
+                <td>
+                    <textarea name="questionTexts" th:text="${question.question}" oninput="autoResize(this)" maxlength="200" required></textarea>
+                </td>
                 <td align="center">
                     <select name="questionTypes" onchange="toggleOptions(this)">
-                        <option value="TEXT">TEXT</option>
-                        <option value="RADIOHEAD">RADIOHEAD</option>
+                        <option value="TEXT" th:selected="${question.type.name() == 'TEXT'}">TEXT</option>
+                        <option value="RADIOHEAD" th:selected="${question.type.name() =='RADIOHEAD'}">RADIOHEAD</option>
                     </select>
                 </td>
                 <td>
-                    <div class="radio-options" style="display: none;">
+                    <div class="radio-options" th:style="${question.type.name() == 'RADIOHEAD'} ? 'display: block;' : 'display: none;'">
                         <label>Radio Options:</label>
-                        <input type="text" name="options" placeholder="Option 1"/>
-                        <input type="text" name="options" placeholder="Option 2"/>
+                        <input type="hidden" name="optionCounts" class="option-count"
+                            th:value="${question.possibleAns != null and !#lists.isEmpty(question.possibleAns) ? #lists.size(question.possibleAns) : 2}"/>
+
+                        <th:block th:if="${question.possibleAns != null and !#lists.isEmpty(question.possibleAns)}">
+                            <input type="text" name="options" th:each="opt : ${question.possibleAns}" th:value="${opt}" />
+                        </th:block>
+
+                        <th:block th:if="${question.possibleAns == null or #lists.isEmpty(question.possibleAns)}">
+                            <input type="text" name="options" placeholder="Option 1" />
+                            <input type="text" name="options" placeholder="Option 2" />
+                        </th:block>
+
                         <button type="button" onclick="addOption(this)">Lisää vaihtoehto</button>
                     </div>
                 </td>
@@ -93,10 +108,30 @@
         function addQuestion() {
             const table = document.getElementById("questions");
             const row = table.insertRow();
-            row.innerHTML = '<td><label>Kysymys: </label></td>'
-        + '<textarea name="questionTexts" oninput="autoResize(this)" maxlength="200" required></textarea></td>';
-        }
-
+            row.innerHTML = `
+                <td>
+                    <label>Kysymys: </label>
+                    <input type="hidden" name="questionIds" value="" />
+                </td>
+                    <td><textarea name="questionTexts" oninput="autoResize(this)" maxlength="200" required></textarea></td>
+                <td align="center">
+                    <select name="questionTypes" onchange="toggleOptions(this)">
+                        <option value="TEXT">TEXT</option>
+                        <option value="RADIOHEAD">RADIOHEAD</option>
+                    </select>
+                </td>
+                <td>
+                    <div class="radio-options" style="display: none;">
+                        <label>Radio Options:</label>
+                        <input type="hidden" name="optionCounts" class="option-count" value="2" />
+                        <input type="text" name="options" placeholder="Option 1"/>
+                        <input type="text" name="options" placeholder="Option 2"/>
+                        <button type="button" onclick="addOption(this)">Lisää vaihtoehto</button>
+                    </div>
+                </td>
+                <td></td>
+            `;
+        }   
         function toggleOptions(select) {
             const container = select.closest("tr").querySelector(".radio-options");
             container.style.display = (select.value === "RADIOHEAD") ? "block" : "none";
@@ -112,6 +147,7 @@
             newInput.placeholder = "Option " + (currentCount + 1);
 
             container.insertBefore(newInput, button);
+            container.querySelector(".option-count").value = currentCount + 1;
         }
     </script>
 
