@@ -64,14 +64,22 @@
                             th:value="${question.possibleAns != null and !#lists.isEmpty(question.possibleAns) ? #lists.size(question.possibleAns) : 2}"/>
 
                         <th:block th:if="${question.possibleAns != null and !#lists.isEmpty(question.possibleAns)}">
-                            <input type="text" name="options" th:each="opt : ${question.possibleAns}" th:value="${opt}" />
+                            <span class="option" th:each="opt, iterStat : ${question.possibleAns}">
+                                <input type="text" name="options" th:value="${opt}" th:placeholder="'Option ' + ${iterStat.count}" />
+                                <button type="button" onclick="removeOption(this)">Poista</button>
+                            </span>
                         </th:block>
 
                         <th:block th:if="${question.possibleAns == null or #lists.isEmpty(question.possibleAns)}">
-                            <input type="text" name="options" placeholder="Option 1" />
-                            <input type="text" name="options" placeholder="Option 2" />
+                            <span class="option">
+                                <input type="text" name="options" placeholder="Option 1" />
+                                <button type="button" onclick="removeOption(this)">Poista</button>
+                            </span>
+                            <span class="option">
+                                <input type="text" name="options" placeholder="Option 2" />
+                                <button type="button" onclick="removeOption(this)">Poista</button>
+                            </span>
                         </th:block>
-
                         <button type="button" onclick="addOption(this)">Lisää vaihtoehto</button>
                     </div>
                 </td>
@@ -124,8 +132,14 @@
                     <div class="radio-options" style="display: none;">
                         <label>Radio Options:</label>
                         <input type="hidden" name="optionCounts" class="option-count" value="2" />
-                        <input type="text" name="options" placeholder="Option 1"/>
-                        <input type="text" name="options" placeholder="Option 2"/>
+                        <span class="option">
+                            <input type="text" name="options" placeholder="Option 1"/>
+                            <button type="button" onclick="removeOption(this)">Poista</button>
+                        </span>
+                        <span class="option">
+                            <input type="text" name="options" placeholder="Option 2"/>
+                            <button type="button" onclick="removeOption(this)">Poista</button>
+                        </span>
                         <button type="button" onclick="addOption(this)">Lisää vaihtoehto</button>
                     </div>
                 </td>
@@ -139,15 +153,42 @@
 
         function addOption(button) {
             const container = button.closest(".radio-options");
-            const currentCount = container.querySelectorAll("input[name='options']").length;
+            const currentCount = container.querySelectorAll(".option").length;
+
+            const wrapper = document.createElement("span");
+            wrapper.className = "option";
 
             const newInput = document.createElement("input");
             newInput.type = "text";
             newInput.name = "options";
             newInput.placeholder = "Option " + (currentCount + 1);
 
-            container.insertBefore(newInput, button);
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Poista";
+            deleteButton.onclick = function () { removeOption(this); };
+
+            wrapper.appendChild(newInput);
+            wrapper.appendChild(deleteButton);
+            container.insertBefore(wrapper, button);
+
             container.querySelector(".option-count").value = currentCount + 1;
+        }
+
+        function removeOption(button) {
+            const container = button.closest(".radio-options");
+            if (container.querySelectorAll(".option").length <= 2) {
+                alert("Kysymyksellä täytyy olla vähintään 2 vaihtoehtoa.");
+                return;
+            }
+            button.closest(".option").remove();
+            renumberOptions(container);
+            container.querySelector(".option-count").value = container.querySelectorAll(".option").length;
+        }
+        function renumberOptions(container) {
+            container.querySelectorAll("input[name='options']").forEach((input, index) => {
+                input.placeholder = "Option " + (index + 1);
+            });
         }
     </script>
 
