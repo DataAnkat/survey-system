@@ -53,7 +53,7 @@ public class SurveysystemApplication {
 			List<String> possibleAns2 = new ArrayList<String>();
 
 			possibleAns2.add("Kyllä");
-			possibleAns2.add("En");
+			possibleAns2.add("Ei");
 			possibleAns2.add("Ehkä");
 		
 
@@ -99,7 +99,30 @@ public class SurveysystemApplication {
 			questionRepository.save(question3_3);
 			questionRepository.save(question3_4);
 			questionRepository.save(question3_5);
-		};	
+
+			Survey survey4 = new Survey("Joulu Haaga-Heliassa","Tässä kyselyssä kartoitetaan opiskelijoiden joulumieltä ja ajatuksia siitä, miten joulutunnelmaa voidaan tuoda koululle." );
+
+			Question question4_1 = new Question("Pidätkö joulusta?", survey4, QuestionType.RADIOHEAD, possibleAns2);
+			Question question4_2 = new Question("Koetko, että joulutunnelmaa on tuotu Haaga-Helian kampukselle?", survey4, QuestionType.RADIOHEAD, possibleAns2);
+			Question question4_3 = new Question("Kaipaisitko enemmän jouluista tunnelmaa Haaga-Helian kampukselle?", survey4, QuestionType.RADIOHEAD, possibleAns2);
+			Question question4_4 = new Question("Millaista?", survey4, QuestionType.TEXT, null);
+
+			surveyRepository.save(survey4);
+			questionRepository.save(question4_1);
+			questionRepository.save(question4_2);
+			questionRepository.save(question4_3);
+			questionRepository.save(question4_4);
+
+			Answer answer4_1 = new Answer(question4_1, possibleAns2.get(0), question4_1.getType());
+			Answer answer4_2 = new Answer(question4_2, possibleAns2.get(1), question4_2.getType());
+			Answer answer4_3 = new Answer(question4_3, possibleAns2.get(0), question4_3.getType());
+			Answer answer4_4 = new Answer(question4_4, "Enemmän jouluvalojoa ja jouluisia tai talvisia koristeita ympäri taloa.", question4_4.getType());
+
+			answerRepository.save(answer4_1);
+			answerRepository.save(answer4_2);
+			answerRepository.save(answer4_3);
+			answerRepository.save(answer4_4);
+ 		};	
 	}
 
 }
